@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高性能表格组件</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>高性能表格组件</h1>
+            <div class="controls">
+                <div class="control-group">
+                    <label for="data-count">生成数据量：</label>
+                    <input type="number" id="data-count" value="1000000" min="1000" max="10000000" step="100000">
+                    <button id="generate-btn" class="btn btn-primary">生成数据</button>
+                </div>
+                <div class="control-group">
+                    <label for="selection-mode">选择模式：</label>
+                    <select id="selection-mode" class="select">
+                        <option value="single">单选</option>
+                        <option value="multiple" selected>多选</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <button id="clear-selection-btn" class="btn">清除选择</button>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">FPS:</span>
+                    <span id="fps-counter" class="stat-value">60</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">总数据行:</span>
+                    <span id="total-rows" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">选中行:</span>
+                    <span id="selected-rows" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">渲染时间:</span>
+                    <span id="render-time" class="stat-value">0ms</span>
+                </div>
+            </div>
+        </div>
+        <div class="table-wrapper" id="table-wrapper">
+            <div class="table-header" id="table-header">
+                <table class="header-table">
+                    <thead id="header-row"></thead>
+                </table>
+            </div>
+            <div class="table-body-container" id="table-body-container">
+                <div class="virtual-scroller" id="virtual-scroller">
+                    <div class="spacer" id="spacer"></div>
+                    <table class="body-table" id="body-table">
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="loading-indicator" id="loading-indicator" style="display: none;">
+                <div class="loading-spinner"></div>
+                <span>加载中...</span>
+            </div>
+        </div>
+    </div>
+    <script src="table-component.js"></script>
+</body>
+</html>
